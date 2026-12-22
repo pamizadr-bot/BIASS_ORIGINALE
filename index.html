@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BIASS ORIGINALE - Pieces Auto Originale</title>
+<title>BIASS ORIGINALE OCCAZ - Pieces Auto Originale</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 nav{background:black;color:white;display:flex;justify-content:space-between;align-items:center;padding:15px 30px;position:fixed;width:100%;top:0;z-index:10}
 nav a{color:white;text-decoration:none;margin:0 15px;font-size:14px}
-.logo{font-size:22px;font-weight:bold;color:#ffcc00}
-.hero{height:90vh;background:url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=1600') center/cover;display:flex;align-items:center;padding:0 50px;margin-top:55px}
+.logo{font-size:20px;font-weight:bold;color:#ffcc00}
+.hero{height:90vh;background-size:cover;background-position:center;display:flex;align-items:center;padding:0 50px;margin-top:55px;transition:background 1s;position:relative}
 .hero-text{color:white;max-width:600px}
-.hero-text h1{font-size:55px;line-height:1.1}
-.hero-text p{font-size:18px;margin:20px 0;color:#ddd}
+.hero-text h1{font-size:55px;line-height:1.1;text-shadow:2px 2px 10px black}
+.hero-text p{font-size:18px;margin:20px 0;color:#ddd;text-shadow:1px 1px 5px black}
 .btn-white{background:white;color:black;padding:14px 28px;text-decoration:none;font-weight:bold;display:inline-block}
 .btn-outline{border:2px solid white;color:white;padding:12px 26px;text-decoration:none;margin-left:10px;display:inline-block}
+.slider-btn{background:rgba(0,0,0,0.5);color:white;border:none;font-size:35px;padding:8px 18px;cursor:pointer;position:absolute;top:45%;z-index:5}
+.prev{left:10px}
+.next{right:10px}
+.dots{text-align:center;background:#f5f5f5;padding:10px}
+.dot{height:12px;width:12px;background:#bbb;border-radius:50%;display:inline-block;margin:0 5px;cursor:pointer}
+.dot.active{background:#ffcc00}
 .section{padding:40px 30px;background:#f5f5f5}
 .section h2{font-size:30px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
@@ -32,7 +38,10 @@ footer{background:black;color:#aaa;text-align:center;padding:20px}
 <div class="logo">BIASS ORIGINALE OCCAZ</div>
 <div><a href="#">Casablanca</a></div>
 </nav>
-<div class="hero">
+
+<div class="hero" id="hero">
+<button class="slider-btn prev" onclick="changeSlide(-1)">‹</button>
+<button class="slider-btn next" onclick="changeSlide(1)">›</button>
 <div class="hero-text">
 <h1>Pieces Auto<br>100% Originale.</h1>
 <p>Calandre, Phare, Pare-choc, Porte, Cache Moteur. Original Audi, Bentley, Porsche, Toyota. Livraison partout au Maroc.</p>
@@ -40,6 +49,12 @@ footer{background:black;color:#aaa;text-align:center;padding:20px}
 <a class="btn-outline" href="https://wa.me/212600000000">WhatsApp</a>
 </div>
 </div>
+<div class="dots">
+<span class="dot active" onclick="goSlide(0)"></span>
+<span class="dot" onclick="goSlide(1)"></span>
+<span class="dot" onclick="goSlide(2)"></span>
+</div>
+
 <div class="section" id="pieces">
 <h2>Nos Pieces - البياس ديالنا</h2>
 <div class="grid">
@@ -51,6 +66,27 @@ footer{background:black;color:#aaa;text-align:center;padding:20px}
 <div class="card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600"><div class="card-body"><h3>6. Cache Moteur Porsche Macan 3.0 V6 S</h3><p>Original Porsche - Made in Germany</p><div class="price">700 درهم</div><a class="btn-wp" href="https://wa.me/212600000000">Commander</a></div></div>
 </div>
 </div>
-<footer>© 2026 BIASS ORIGINALE - Casablanca</footer>
+
+<footer>© 2026 BIASS ORIGINALE OCCAZ - Casablanca - Tous droits reserves</footer>
+
+<script>
+let images=[
+'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=1600',
+'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600',
+'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1600'
+];
+let current=0;
+let hero=document.getElementById('hero');
+let dots=document.querySelectorAll('.dot');
+function showSlide(n){
+current=(n+images.length)%images.length;
+hero.style.backgroundImage="url('"+images[current]+"')";
+dots.forEach((d,i)=>{d.classList.toggle('active',i===current)});
+}
+function changeSlide(n){showSlide(current+n)}
+function goSlide(n){showSlide(n)}
+setInterval(()=>{showSlide(current+1)},4000);
+showSlide(0);
+</script>
 </body>
 </html>
